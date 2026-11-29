@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""selftest.py —— work-autohome-tracker 离线自检（不联网）
+"""selftest.py —— AutoScope 离线自检（不联网）
 
 用途：换机器 / 换 agent 环境装包后，先跑一遍这个，确认
   · 依赖（node / python / puppeteer-core / openpyxl / 浏览器）齐不齐

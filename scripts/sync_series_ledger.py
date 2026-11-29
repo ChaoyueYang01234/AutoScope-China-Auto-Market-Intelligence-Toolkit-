@@ -112,7 +112,7 @@ def parse_csv(text):
 
 
 def fetch_upstream(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'work-autohome-tracker/series-ledger'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'AutoScope/series-ledger'})
     with urllib.request.urlopen(req, timeout=60) as resp:
         return resp.read().decode('utf-8-sig')
 

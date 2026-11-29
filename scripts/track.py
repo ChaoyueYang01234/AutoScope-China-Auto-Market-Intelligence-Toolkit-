@@ -1,6 +1,6 @@
 ﻿#!/usr/bin/env python3
 """
-work-autohome-tracker 一键流水线 (v1.0.18)
+AutoScope 一键流水线 (v1.0.18)
 
 目的: 把「定位 series_id → 抓配置 → 拉销量 → 生成 xlsx → 上传云盘」压成**一条命令**,
       让 agent 一次工具调用就能跑完整条链路, 而不是 6~8 次串行调用(每次调用都要重发整段上下文)。
@@ -30,7 +30,7 @@ import time
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
 
-DEFAULT_WORK_DIR = '/tmp/autohome-tracker-pipeline'
+DEFAULT_WORK_DIR = '/tmp/autoscope-pipeline'
 
 
 def run(cmd, timeout=300, cwd=None):
@@ -136,7 +136,7 @@ def upload_to_drive(xlsx_path, series_name, parent_token, name=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='work-autohome-tracker 一键流水线')
+    ap = argparse.ArgumentParser(description='AutoScope 一键流水线')
     ap.add_argument('models', nargs='+', help='车型名 或 series_id')
     ap.add_argument('--months', type=int, default=6, help='销量历史月数(默认6)')
     ap.add_argument('--depth', type=int, default=600, help='销量榜深度(默认600)')

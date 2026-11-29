@@ -43,15 +43,15 @@ function _resolveStateBase() {
   const env = process.env.AUTOHOME_CACHE_DIR;
   if (env) return path.resolve(env);
   const xdg = process.env.XDG_CACHE_HOME;
-  if (xdg) return path.join(path.resolve(xdg), 'autohome-tracker');
-  return path.join(os.homedir(), '.cache', 'autohome-tracker');
+  if (xdg) return path.join(path.resolve(xdg), 'autoscope');
+  return path.join(os.homedir(), '.cache', 'autoscope');
 }
 function _resolveAuditBase() {
   const env = process.env.AUTOHOME_AUDIT_DIR;
   if (env) return path.resolve(env);
   const xdg = process.env.XDG_STATE_HOME;
-  if (xdg) return path.join(path.resolve(xdg), 'autohome-tracker');
-  return path.join(os.homedir(), '.local', 'state', 'autohome-tracker');
+  if (xdg) return path.join(path.resolve(xdg), 'autoscope');
+  return path.join(os.homedir(), '.local', 'state', 'autoscope');
 }
 const STATE_BASE = _resolveStateBase();
 const AUDIT_BASE = _resolveAuditBase();

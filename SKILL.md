@@ -1,5 +1,5 @@
 ---
-name: work-autohome-tracker
+name: AutoScope
 label: 中国汽车市场配置采集与快速对标
 version: 1.0.19
 description: |
@@ -7,7 +7,7 @@ description: |
   用于市场了解、车型资料积累和简单横向对标。上传到何处由使用者自行配置。
 ---
 
-# work-autohome-tracker
+# AutoScope
 
 ## 用途 / Purpose
 

@@ -28,7 +28,7 @@ re.sub(r'^\d+x\d+_(?:[a-z]*\d+_)*', '', 文件名)
 ## 3. 命令
 
 ```bash
-cd 应用数据目录/skills/work-autohome-tracker/scripts
+cd 应用数据目录/skills/AutoScope/scripts
 
 # 1) 抓图（每车款 1 张 + 清单 json + 原图落本地）
 node fetch_official_images.mjs <series_id> [--out <图片目录>] --json-out <清单.json> --name "<车系名>"
@@ -71,5 +71,5 @@ python3 -c "import zipfile,sys; print(len([n for n in zipfile.ZipFile(sys.argv[1
 
 ## 8. 批量投产记录（2026-11 口径）
 
-云盘 autohome-tracker 下 **198 个有源表的车系目录全部处理成功（198/198）**，覆盖 **1243 个车款**，其中 **81 个车款走降级档**（分布在 41 个车系，原因多为该车款自身无图）；每个车系的「车型证件照」sheet 嵌图数 == 车款数。
+云盘 autoscope 下 **198 个有源表的车系目录全部处理成功（198/198）**，覆盖 **1243 个车款**，其中 **81 个车款走降级档**（分布在 41 个车系，原因多为该车款自身无图）；每个车系的「车型证件照」sheet 嵌图数 == 车款数。
 

@@ -9,15 +9,15 @@
 1. 环境变量 ``AUTOHOME_CACHE_DIR`` / ``AUTOHOME_AUDIT_DIR``（最高优先级，显式覆盖）
 2. 原路径 ``应用数据目录/.cache`` / ``应用数据目录/.audit``
    —— **存在时行为与迁移前完全一致**（缓存能复用、审计日志不丢）
-3. XDG 标准目录 ``XDG_CACHE_HOME`` / ``XDG_STATE_HOME``，末段统一加 ``autohome-tracker``
-4. 兜底 ``~/.cache/autohome-tracker`` / ``~/.local/state/autohome-tracker``
+3. XDG 标准目录 ``XDG_CACHE_HOME`` / ``XDG_STATE_HOME``，末段统一加 ``autoscope``
+4. 兜底 ``~/.cache/autoscope`` / ``~/.local/state/autoscope``
 
 无论走哪条分支，返回的都是**已创建**的目录，可以直接往里写。
 """
 
 import os
 
-_APP = 'autohome-tracker'
+_APP = 'autoscope'
 
 
 def _home():

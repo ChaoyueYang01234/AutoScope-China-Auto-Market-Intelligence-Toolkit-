@@ -1,6 +1,6 @@
 ﻿#!/usr/bin/env python3
 """
-autohome-tracker 全库配置表刷新器 (in-place, 可定时运行)
+autoscope 全库配置表刷新器 (in-place, 可定时运行)
 
 对指定文件存储「用户指定存储目录/」下每个车系文件夹做一次数据刷新:
   定位 series_id → 抓配置 → 抓证件照 → 生成 xlsx → 校验 → **原地覆盖**云盘配置表

@@ -1,12 +1,12 @@
-﻿# work-autohome-tracker
+﻿# AutoScope
 
 中国汽车市场配置采集与快速对标工具 / China Auto Market Configuration Collection & Quick Benchmarking Tool
 
 ## 项目简介 / Overview
 
-`work-autohome-tracker` 是一个通用 skill 和数据处理工具，用于快速获取中国市场车型的公开配置、车型信息、官方图片与月度销量，并整理为便于阅读和比较的结构化 Excel 文件。
+`AutoScope` 是一个通用 skill 和数据处理工具，用于快速获取中国市场车型的公开配置、车型信息、官方图片与月度销量，并整理为便于阅读和比较的结构化 Excel 文件。
 
-`work-autohome-tracker` is a general-purpose skill and data-processing toolkit for collecting public vehicle specifications, model information, official images, and monthly sales data from the Chinese auto market, then organizing the results into structured Excel workbooks for quick review and lightweight benchmarking.
+`AutoScope` is a general-purpose skill and data-processing toolkit for collecting public vehicle specifications, model information, official images, and monthly sales data from the Chinese auto market, then organizing the results into structured Excel workbooks for quick review and lightweight benchmarking.
 
 适合用于快速了解车型、进行简单横向对比、建立可持续更新的车型资料库，并将结果保存到本地或用户指定的文件存储服务。
 
@@ -60,7 +60,7 @@ It is designed for quick model reviews, lightweight comparisons, refreshable veh
 - 上传功能所需的目标存储 CLI 或 API（可选） / Optional storage CLI or API
 
 ```bash
-cd work-autohome-tracker
+cd AutoScope
 npm install puppeteer-core
 pip install openpyxl
 python scripts/selftest.py
