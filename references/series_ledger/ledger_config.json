@@ -1,0 +1,31 @@
+﻿{
+  "upstream_repo": "https://github.com/swoiow/autohome",
+  "upstream_url": "https://raw.githubusercontent.com/swoiow/autohome/main/brands.csv",
+  "local_csv": "references/series_ledger/brands.csv",
+  "drive": {
+    "parent_folder_token": "<YOUR_PARENT_FOLDER_TOKEN>",
+    "folder_name": "_series_ledger",
+    "folder_token": "<YOUR_LEDGER_FOLDER_TOKEN>",
+    "file_name": "brands.csv",
+    "file_token": "<YOUR_LEDGER_FILE_TOKEN>",
+    "readme_file_name": "台账说明.md",
+    "readme_file_token": "<YOUR_LEDGER_README_FILE_TOKEN>"
+  },
+  "license": {
+    "code": "Apache-2.0",
+    "data": "CC BY 4.0",
+    "attribution": "PyLab.me",
+    "note": "台账属上游「数据」部分，按 CC BY 4.0 使用并署名 PyLab.me；原始数据实体版权归汽车之家所有。"
+  },
+  "snapshot": {
+    "rows": 3907,
+    "fetched_at": "2026-11-18T10:16:17+0800",
+    "source": "upstream",
+    "upstream_commit": "a5eeb0dbecbb",
+    "upstream_commit_date": "2026-10-16",
+    "upstream_version": "v202609",
+    "stopped_series": 1969
+  },
+  "_comment": "全车系台账配置。local_csv=运行时零下载读取的本地副本；drive=云盘源文件位置（原地覆盖，file_token 不变）。"
+}
+

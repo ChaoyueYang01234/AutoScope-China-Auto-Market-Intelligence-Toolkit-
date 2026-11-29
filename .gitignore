@@ -1,0 +1,50 @@
+# 依赖与生成物
+node_modules/
+package-lock.json
+package.json
+
+# xlsx / 图片 / 中间产物
+*.xlsx
+*.xls
+!references/**/*.xlsx
+*.png
+*.jpg
+*.jpeg
+*.webp
+images/
+out/
+output/
+tmp/
+work/
+
+# 中间 JSON / 日志
+*.log
+.audit/
+.cache/
+sales*.json
+_meta.json
+last_run.json
+state.json
+tests/selftest_result.json.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# 密钥与本机配置
+.env
+.env.*
+*.pem
+*.key
+.npmrc
