@@ -27,7 +27,8 @@
 - **L9 / ES9 数据**：L9 302 张图库、120 张标注；ES9 1,095 张图库、150 张随机样本、37 张标注。
 - **VLM 试点**：使用 `deepseek/deepseek-flash` 对 ES9 未标注图片做 28 张预标注；盲测 viewpoint 6/10、row_position 5/10，适合粗筛，不适合最终标签。
 - **M9 Ultimate 测试**：抓取车系 7207 座椅图库 1,434 张，筛选 Ultimate 547 张，定位到 3 个 Ultimate 车款的主驾驶座椅照片。
-- **Embedding 检索**：DINOv2-small ONNX q4 + 7 张 L9/ES9 主驾参考图；M9 Ultimate 547 张排序耗时约 15 秒 CPU、API token 0；Top-10 人工抽检 10/10 为主驾。
+- **Embedding 检索**：DINOv2-small ONNX q4 + L9/ES9 多座位参考图；M9 Ultimate 547 张排序耗时约 15 秒 CPU、API token 0；主驾 Top-10 人工抽检 10/10，四类座位 Top-3 人工抽检 9/9 合理。
+- **P0 多座位检索**：复用现有标注建立 32 张参考图（主驾 11、副驾 5、二排 8、三排 8），不新增人工标注。
 - **成本审计**：VLM 直用与自训练/embedding 对比、旧报告 token 口径复核。
 
 详细记录见 `docs/`。
@@ -67,11 +68,13 @@ seat-images/
   scripts/fetch_seat_images.mjs       汽车之家座椅图库抓取
   scripts/seat_embedding_query.py     通用 embedding 检索
   scripts/embed_seat_images.py        M9 专项验证脚本
+  scripts/build_reference_set.py      从已有标注构建多座位参考集
+  scripts/seat_retrieval.py           一键抓取→embedding→Top-K
   docs/                        调研、成本审计、方案与试点报告
   inputs/annotations/          已有标注 CSV
   outputs/                     预标注、M9 结果、小型索引
   examples/aito-m9-ultimate/   M9 测试 manifest 与排序结果
-  examples/references/         通用参考图（主驾）
+  examples/references/         通用参考图（主驾/副驾/二排/三排）
   models/dinov2-small/         模型配置（ONNX 权重需按需下载）
   requirements.txt
 ```
@@ -108,8 +111,18 @@ node scripts/fetch_seat_images.mjs \
   --manifest examples/aito-m9-ultimate/manifest-ultimate.json \
   --images examples/aito-m9-ultimate/images \
   --reference-dir examples/references \
-  --out examples/aito-m9-ultimate/embedding-ranking-generic.json \
+  --out examples/aito-m9-ultimate/embedding-ranking-multilabel.json \
   --top-k 20
+```
+
+### 一键抓取新车型并检索
+
+```bash
+.venv/bin/python scripts/seat_retrieval.py \
+  --series-id 7207 \
+  --out-dir work/seat-retrieval-7207 \
+  --reference-dir examples/references \
+  --top-k 10
 ```
 
 > `examples/aito-m9-ultimate/images` 为图库缩略图，体积较大，不纳入 Git；请先通过抓取脚本下载。

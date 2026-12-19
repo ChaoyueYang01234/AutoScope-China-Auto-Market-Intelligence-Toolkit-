@@ -50,7 +50,7 @@ Thumbs.db
 .npmrc
 
 # Allow seat-images reference thumbnails
-!seat-images/examples/references/main-driver/*.jpg
-!seat-images/examples/references/main-driver/*.jpeg
-!seat-images/examples/references/main-driver/*.png
-!seat-images/examples/references/main-driver/*.webp
+!seat-images/examples/references/**/*.jpg
+!seat-images/examples/references/**/*.jpeg
+!seat-images/examples/references/**/*.png
+!seat-images/examples/references/**/*.webp

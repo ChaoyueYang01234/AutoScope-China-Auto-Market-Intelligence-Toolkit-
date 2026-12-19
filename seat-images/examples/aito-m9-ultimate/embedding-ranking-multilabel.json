@@ -1,0 +1,587 @@
+{
+  "model": "/workspace/AutoScope-China-Auto-Market-Intelligence-Toolkit-/seat-images/models/dinov2-small/model_q4.onnx",
+  "manifest": "examples/aito-m9-ultimate/manifest-ultimate.json",
+  "images": 547,
+  "labels": {
+    "front-passenger": {
+      "reference_count": 5,
+      "top_k": [
+        {
+          "rank": 1,
+          "picid": 13342315,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 5座",
+          "gallery_order": 843,
+          "score": 0.9499151706695557
+        },
+        {
+          "rank": 2,
+          "picid": 13582535,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 5座",
+          "gallery_order": 768,
+          "score": 0.9486182332038879
+        },
+        {
+          "rank": 3,
+          "picid": 13588075,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 607,
+          "score": 0.9468457698822021
+        },
+        {
+          "rank": 4,
+          "picid": 13588251,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 508,
+          "score": 0.9426542520523071
+        },
+        {
+          "rank": 5,
+          "picid": 13414811,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 693,
+          "score": 0.9392232894897461
+        },
+        {
+          "rank": 6,
+          "picid": 13588272,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 487,
+          "score": 0.9322708249092102
+        },
+        {
+          "rank": 7,
+          "picid": 13588074,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 608,
+          "score": 0.9307994842529297
+        },
+        {
+          "rank": 8,
+          "picid": 13564605,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 880,
+          "score": 0.9298397898674011
+        },
+        {
+          "rank": 9,
+          "picid": 13564606,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 879,
+          "score": 0.9296640157699585
+        },
+        {
+          "rank": 10,
+          "picid": 13531613,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 958,
+          "score": 0.9257221221923828
+        },
+        {
+          "rank": 11,
+          "picid": 13587907,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 661,
+          "score": 0.9229990243911743
+        },
+        {
+          "rank": 12,
+          "picid": 13588252,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 507,
+          "score": 0.914361834526062
+        },
+        {
+          "rank": 13,
+          "picid": 13531614,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 957,
+          "score": 0.9101067781448364
+        },
+        {
+          "rank": 14,
+          "picid": 13342316,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 5座",
+          "gallery_order": 842,
+          "score": 0.9092859029769897
+        },
+        {
+          "rank": 15,
+          "picid": 13414812,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 692,
+          "score": 0.8988571166992188
+        },
+        {
+          "rank": 16,
+          "picid": 13587908,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 660,
+          "score": 0.8901326656341553
+        },
+        {
+          "rank": 17,
+          "picid": 13564617,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 868,
+          "score": 0.8815182447433472
+        },
+        {
+          "rank": 18,
+          "picid": 13564593,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 892,
+          "score": 0.880247950553894
+        },
+        {
+          "rank": 19,
+          "picid": 13588323,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 436,
+          "score": 0.879341721534729
+        },
+        {
+          "rank": 20,
+          "picid": 13582588,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 5座",
+          "gallery_order": 715,
+          "score": 0.8790085315704346
+        }
+      ]
+    },
+    "main-driver": {
+      "reference_count": 11,
+      "top_k": [
+        {
+          "rank": 1,
+          "picid": 13342367,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 5座",
+          "gallery_order": 791,
+          "score": 0.9496344327926636
+        },
+        {
+          "rank": 2,
+          "picid": 13582588,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 5座",
+          "gallery_order": 715,
+          "score": 0.9432834982872009
+        },
+        {
+          "rank": 3,
+          "picid": 13414822,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 682,
+          "score": 0.9424936771392822
+        },
+        {
+          "rank": 4,
+          "picid": 13588322,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 437,
+          "score": 0.9392811059951782
+        },
+        {
+          "rank": 5,
+          "picid": 13588142,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 540,
+          "score": 0.9336118698120117
+        },
+        {
+          "rank": 6,
+          "picid": 13531668,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 903,
+          "score": 0.9324855804443359
+        },
+        {
+          "rank": 7,
+          "picid": 13587918,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 650,
+          "score": 0.9274744987487793
+        },
+        {
+          "rank": 8,
+          "picid": 13531654,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 917,
+          "score": 0.927149772644043
+        },
+        {
+          "rank": 9,
+          "picid": 13564616,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 869,
+          "score": 0.9257381558418274
+        },
+        {
+          "rank": 10,
+          "picid": 13588323,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 436,
+          "score": 0.9190449118614197
+        },
+        {
+          "rank": 11,
+          "picid": 13564593,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 892,
+          "score": 0.9166171550750732
+        },
+        {
+          "rank": 12,
+          "picid": 13531669,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 902,
+          "score": 0.9153872728347778
+        },
+        {
+          "rank": 13,
+          "picid": 13588143,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 539,
+          "score": 0.9121473431587219
+        },
+        {
+          "rank": 14,
+          "picid": 13588273,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 486,
+          "score": 0.9068388342857361
+        },
+        {
+          "rank": 15,
+          "picid": 13414806,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 698,
+          "score": 0.9067686200141907
+        },
+        {
+          "rank": 16,
+          "picid": 13588272,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 487,
+          "score": 0.902776837348938
+        },
+        {
+          "rank": 17,
+          "picid": 13531647,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 924,
+          "score": 0.9021806716918945
+        },
+        {
+          "rank": 18,
+          "picid": 13588075,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 607,
+          "score": 0.9011629819869995
+        },
+        {
+          "rank": 19,
+          "picid": 13531623,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 948,
+          "score": 0.892515242099762
+        },
+        {
+          "rank": 20,
+          "picid": 13564617,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 868,
+          "score": 0.8917980194091797
+        }
+      ]
+    },
+    "second-row": {
+      "reference_count": 8,
+      "top_k": [
+        {
+          "rank": 1,
+          "picid": 13588273,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 486,
+          "score": 0.9289776086807251
+        },
+        {
+          "rank": 2,
+          "picid": 13414806,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 698,
+          "score": 0.9268742799758911
+        },
+        {
+          "rank": 3,
+          "picid": 13588308,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 451,
+          "score": 0.9240044355392456
+        },
+        {
+          "rank": 4,
+          "picid": 13342367,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 5座",
+          "gallery_order": 791,
+          "score": 0.9230390191078186
+        },
+        {
+          "rank": 5,
+          "picid": 13531646,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 925,
+          "score": 0.9170000553131104
+        },
+        {
+          "rank": 6,
+          "picid": 13564601,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 884,
+          "score": 0.9165090918540955
+        },
+        {
+          "rank": 7,
+          "picid": 13587918,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 650,
+          "score": 0.9164712429046631
+        },
+        {
+          "rank": 8,
+          "picid": 13588272,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 487,
+          "score": 0.9159196615219116
+        },
+        {
+          "rank": 9,
+          "picid": 13531623,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 948,
+          "score": 0.9113736152648926
+        },
+        {
+          "rank": 10,
+          "picid": 13414822,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 682,
+          "score": 0.9109429717063904
+        },
+        {
+          "rank": 11,
+          "picid": 13531654,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 917,
+          "score": 0.9064465761184692
+        },
+        {
+          "rank": 12,
+          "picid": 13588322,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 437,
+          "score": 0.9040802717208862
+        },
+        {
+          "rank": 13,
+          "picid": 13564600,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 885,
+          "score": 0.9017791748046875
+        },
+        {
+          "rank": 14,
+          "picid": 13582588,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 5座",
+          "gallery_order": 715,
+          "score": 0.8999819755554199
+        },
+        {
+          "rank": 15,
+          "picid": 13564593,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 892,
+          "score": 0.8999021053314209
+        },
+        {
+          "rank": 16,
+          "picid": 13588142,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 540,
+          "score": 0.8982347249984741
+        },
+        {
+          "rank": 17,
+          "picid": 13564616,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 869,
+          "score": 0.8917300701141357
+        },
+        {
+          "rank": 18,
+          "picid": 13588093,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 589,
+          "score": 0.8899531364440918
+        },
+        {
+          "rank": 19,
+          "picid": 13588143,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 539,
+          "score": 0.8888146281242371
+        },
+        {
+          "rank": 20,
+          "picid": 13531647,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 924,
+          "score": 0.8867352604866028
+        }
+      ]
+    },
+    "third-row": {
+      "reference_count": 8,
+      "top_k": [
+        {
+          "rank": 1,
+          "picid": 13531593,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 978,
+          "score": 0.8811873197555542
+        },
+        {
+          "rank": 2,
+          "picid": 13587888,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 680,
+          "score": 0.8680129647254944
+        },
+        {
+          "rank": 3,
+          "picid": 13588041,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 641,
+          "score": 0.8604941368103027
+        },
+        {
+          "rank": 4,
+          "picid": 13588042,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 640,
+          "score": 0.8601151704788208
+        },
+        {
+          "rank": 5,
+          "picid": 13531594,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 977,
+          "score": 0.8499539494514465
+        },
+        {
+          "rank": 6,
+          "picid": 13588229,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 530,
+          "score": 0.847878098487854
+        },
+        {
+          "rank": 7,
+          "picid": 13588228,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 531,
+          "score": 0.8452982902526855
+        },
+        {
+          "rank": 8,
+          "picid": 13564593,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 892,
+          "score": 0.841284990310669
+        },
+        {
+          "rank": 9,
+          "picid": 13588273,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 486,
+          "score": 0.8327719569206238
+        },
+        {
+          "rank": 10,
+          "picid": 13582572,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 5座",
+          "gallery_order": 731,
+          "score": 0.8312262296676636
+        },
+        {
+          "rank": 11,
+          "picid": 13531647,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 924,
+          "score": 0.8300974369049072
+        },
+        {
+          "rank": 12,
+          "picid": 13531620,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 951,
+          "score": 0.8294858336448669
+        },
+        {
+          "rank": 13,
+          "picid": 13414791,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 713,
+          "score": 0.8281147480010986
+        },
+        {
+          "rank": 14,
+          "picid": 13587918,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 650,
+          "score": 0.8204236030578613
+        },
+        {
+          "rank": 15,
+          "picid": 13588272,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 487,
+          "score": 0.8180902600288391
+        },
+        {
+          "rank": 16,
+          "picid": 13414806,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 698,
+          "score": 0.8178421854972839
+        },
+        {
+          "rank": 17,
+          "picid": 13564584,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 901,
+          "score": 0.8124332427978516
+        },
+        {
+          "rank": 18,
+          "picid": 13564601,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 884,
+          "score": 0.8119388818740845
+        },
+        {
+          "rank": 19,
+          "picid": 13564592,
+          "spec_name": "AITO 问界 问界M9 2026款 纯电 Ultimate 领世加长版 6座",
+          "gallery_order": 893,
+          "score": 0.811568558216095
+        },
+        {
+          "rank": 20,
+          "picid": 13588075,
+          "spec_name": "AITO 问界 问界M9 2026款 增程 Ultimate 领世加长版 6座",
+          "gallery_order": 607,
+          "score": 0.8112302422523499
+        }
+      ]
+    }
+  }
+}
