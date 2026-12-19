@@ -1,0 +1,21 @@
+subset,dataset,picid,spec_name,existing_viewpoint,existing_row_position,predicted_seat_position,match_human_row_binary,confidence,evidence
+front_full_or_3/4,L9,13053220,理想汽车 理想L9 2026款 Livis,前排全览,副驾,副驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,L9,13154199,理想汽车 理想L9 2026款 Ultra,前排全览,主驾,主驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,L9,13154175,理想汽车 理想L9 2026款 Ultra,前排全览,副驾,副驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,L9,13060896,理想汽车 理想L9 2026款 Ultra,前排全览,主驾,主驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,L9,13053268,理想汽车 理想L9 2026款 Livis,前排3/4斜侧,主驾,主驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,L9,13053219,理想汽车 理想L9 2026款 Livis,前排3/4斜侧,副驾,副驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,L9,13154198,理想汽车 理想L9 2026款 Ultra,前排3/4斜侧,主驾,主驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,L9,13154174,理想汽车 理想L9 2026款 Ultra,前排3/4斜侧,副驾,副驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,L9,13060895,理想汽车 理想L9 2026款 Ultra,前排3/4斜侧,主驾,主驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,ES9,12868968,蔚来 蔚来ES9 2026款 102kWh 地平线中岛特别版,前排3/4斜侧,副驾,副驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,ES9,13523590,蔚来 蔚来ES9 2026款 102kWh 行政通道豪华版,前排3/4斜侧,主驾,主驾,yes,high,方向盘位置与座椅相对位置
+front_full_or_3/4,ES9,13113927,蔚来 蔚来ES9 2026款 102kWh 行政中岛签名版,前排3/4斜侧,主驾,主驾,yes,high,方向盘位置与座椅相对位置
+second_row_panorama,L9,13053251,理想汽车 理想L9 2026款 Livis,二排全景,二排,后排左,yes,medium,单座/多座依据画面座位数；单座方向依据车门侧与车头方向
+second_row_panorama,L9,13053250,理想汽车 理想L9 2026款 Livis,二排全景,二排,多座,yes,high,单座/多座依据画面座位数；单座方向依据车门侧与车头方向
+second_row_panorama,L9,13154190,理想汽车 理想L9 2026款 Ultra,二排全景,二排,后排左,yes,medium,单座/多座依据画面座位数；单座方向依据车门侧与车头方向
+second_row_panorama,L9,13154189,理想汽车 理想L9 2026款 Ultra,二排全景,二排,多座,yes,high,单座/多座依据画面座位数；单座方向依据车门侧与车头方向
+second_row_panorama,ES9,13484371,蔚来 蔚来ES9 2026款 102kWh 行政通道豪华版,二排全景,二排,后排左,yes,medium,单座/多座依据画面座位数；单座方向依据车门侧与车头方向
+second_row_panorama,ES9,13241587,蔚来 蔚来ES9 2026款 102kWh 行政通道签名版,二排全景,二排,多座,yes,high,单座/多座依据画面座位数；单座方向依据车门侧与车头方向
+second_row_panorama,ES9,12869489,蔚来 蔚来ES9 2026款 102kWh 行政中岛签名版,二排全景,二排,多座,yes,high,单座/多座依据画面座位数；单座方向依据车门侧与车头方向
+second_row_panorama,ES9,13033819,蔚来 蔚来ES9 2026款 102kWh 行政中岛豪华版,二排全景,二排,多座,yes,high,单座/多座依据画面座位数；单座方向依据车门侧与车头方向

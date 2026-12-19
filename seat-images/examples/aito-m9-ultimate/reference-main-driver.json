@@ -1,0 +1,44 @@
+[
+  {
+    "dataset": "L9",
+    "picid": "13053268",
+    "viewpoint": "前排3/4斜侧",
+    "spec_name": "理想汽车 理想L9 2026款 Livis"
+  },
+  {
+    "dataset": "L9",
+    "picid": "13154199",
+    "viewpoint": "前排全览",
+    "spec_name": "理想汽车 理想L9 2026款 Ultra"
+  },
+  {
+    "dataset": "L9",
+    "picid": "13154198",
+    "viewpoint": "前排3/4斜侧",
+    "spec_name": "理想汽车 理想L9 2026款 Ultra"
+  },
+  {
+    "dataset": "L9",
+    "picid": "13060896",
+    "viewpoint": "前排全览",
+    "spec_name": "理想汽车 理想L9 2026款 Ultra"
+  },
+  {
+    "dataset": "L9",
+    "picid": "13060895",
+    "viewpoint": "前排3/4斜侧",
+    "spec_name": "理想汽车 理想L9 2026款 Ultra"
+  },
+  {
+    "dataset": "ES9",
+    "picid": "13523590",
+    "viewpoint": "前排3/4斜侧",
+    "spec_name": "蔚来 蔚来ES9 2026款 102kWh 行政通道豪华版"
+  },
+  {
+    "dataset": "ES9",
+    "picid": "13113927",
+    "viewpoint": "前排3/4斜侧",
+    "spec_name": "蔚来 蔚来ES9 2026款 102kWh 行政中岛签名版"
+  }
+]

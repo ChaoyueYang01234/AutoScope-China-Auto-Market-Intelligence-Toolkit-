@@ -48,3 +48,9 @@ Thumbs.db
 *.pem
 *.key
 .npmrc
+
+# Allow seat-images reference thumbnails
+!seat-images/examples/references/main-driver/*.jpg
+!seat-images/examples/references/main-driver/*.jpeg
+!seat-images/examples/references/main-driver/*.png
+!seat-images/examples/references/main-driver/*.webp

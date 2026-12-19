@@ -1,0 +1,9 @@
+picid,spec_name,viewpoint,row_position,legrest_state,zero_gravity_state,confidence,note,model,status
+13210333,蔚来 蔚来ES9 2026款 102kWh 行政通道签名版,座椅功能特写,二排,不适用,不适用,high,后排娱乐屏特写,deepseek/deepseek-flash,预标注-待人工复核
+12868954,蔚来 蔚来ES9 2026款 102kWh 地平线中岛特别版,其它,未知,不适用,不适用,high,车顶SOS/阅读灯控制面板特写,deepseek/deepseek-flash,预标注-待人工复核
+13033775,蔚来 蔚来ES9 2026款 102kWh 行政中岛豪华版,二排全景,二排,收起,不适用,medium,后排门开启视角，可见二排座椅；腿托按收起预判,deepseek/deepseek-flash,预标注-待人工复核
+12870002,蔚来 蔚来ES9 2026款 102kWh 行政中岛签名版,座椅功能特写,二排,未见,未见,medium,座椅侧安全气囊标识特写；腿托与零重力未见,deepseek/deepseek-flash,预标注-待人工复核
+13241576,蔚来 蔚来ES9 2026款 102kWh 行政通道签名版,其它,二排,不适用,不适用,medium,二排地面与座椅底部区域,deepseek/deepseek-flash,预标注-待人工复核
+13241572,蔚来 蔚来ES9 2026款 102kWh 行政通道签名版,座椅功能特写,二排,不适用,不适用,high,后排中央扶手控制屏特写,deepseek/deepseek-flash,预标注-待人工复核
+13523577,蔚来 蔚来ES9 2026款 102kWh 行政通道豪华版,门板/按键,主驾,不适用,不适用,medium,前门门板与座椅控制按键特写,deepseek/deepseek-flash,预标注-待人工复核
+13033815,蔚来 蔚来ES9 2026款 102kWh 行政中岛豪华版,门板/按键,待人工,不适用,不适用,low,门板扬声器与车窗按键特写，排位待复核,deepseek/deepseek-flash,预标注-待人工复核

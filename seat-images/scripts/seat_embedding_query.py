@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+import argparse, json, numpy as np, onnxruntime as ort
+from pathlib import Path
+from PIL import Image
+
+BASE = Path(__file__).resolve().parents[1]
+MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+
+def preprocess(path):
+    img = Image.open(path).convert('RGB')
+    w, h = img.size
+    if w < h:
+        nw, nh = 256, round(h * 256 / w)
+    else:
+        nh, nw = 256, round(w * 256 / h)
+    img = img.resize((nw, nh), Image.Resampling.BICUBIC)
+    left = (nw - 224) // 2; top = (nh - 224) // 2
+    img = img.crop((left, top, left + 224, top + 224))
+    a = np.asarray(img, dtype=np.float32) / 255.0
+    a = (a - MEAN) / STD
+    return np.transpose(a, (2, 0, 1))
+
+def embed(paths, sess, batch_size=16):
+    embs = []
+    for i in range(0, len(paths), batch_size):
+        batch = np.stack([preprocess(p) for p in paths[i:i+batch_size]])
+        out = sess.run(None, {'pixel_values': batch})[0]
+        cls = out[:, 0, :]
+        cls = cls / np.maximum(np.linalg.norm(cls, axis=1, keepdims=True), 1e-12)
+        embs.append(cls)
+    return np.vstack(embs)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--manifest', type=Path, required=True)
+    ap.add_argument('--images', type=Path, required=True)
+    ap.add_argument('--reference-dir', type=Path, required=True)
+    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--model', type=Path, default=BASE/'models/dinov2-small/model_q4.onnx')
+    ap.add_argument('--top-k', type=int, default=20)
+    args = ap.parse_args()
+
+    manifest = json.loads(args.manifest.read_text())
+    items = manifest.get('images', [])
+    image_paths = []
+    valid_items = []
+    for it in items:
+        p = args.images / (str(it['picid']) + '.jpg')
+        if p.exists():
+            image_paths.append(p); valid_items.append(it)
+
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = 16
+    opts.inter_op_num_threads = 2
+    sess = ort.InferenceSession(str(args.model), sess_options=opts, providers=['CPUExecutionProvider'])
+
+    labels = {}
+    for sub in sorted([d for d in args.reference_dir.iterdir() if d.is_dir()]):
+        refs = sorted([p for p in sub.iterdir() if p.suffix.lower() in ['.jpg', '.jpeg', '.png', '.webp']])
+        if not refs: continue
+        e = embed(refs, sess)
+        v = e.mean(axis=0); v = v / np.linalg.norm(v)
+        labels[sub.name] = {'count': len(refs), 'vector': v, 'paths': [str(p) for p in refs]}
+
+    q = embed(image_paths, sess)
+    result = {'model': str(args.model), 'manifest': str(args.manifest), 'images': len(valid_items), 'labels': {}}
+    for name, info in labels.items():
+        sim = q @ info['vector']
+        order = np.argsort(-sim)[:args.top_k]
+        top = []
+        for rank, idx in enumerate(order, 1):
+            it = valid_items[idx]
+            top.append({'rank': rank, 'picid': it['picid'], 'spec_name': it.get('spec_name'),
+                        'gallery_order': it.get('gallery_order'), 'score': float(sim[idx])})
+        result['labels'][name] = {'reference_count': info['count'], 'top_k': top}
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    for name, info in result['labels'].items():
+        print(name, 'top5:', [(x['picid'], round(x['score'],3)) for x in info['top_k'][:5]])
+
+if __name__ == '__main__':
+    main()

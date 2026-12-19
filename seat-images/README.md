@@ -1,0 +1,127 @@
+# AutoScope 座椅识图与获取模块 / Seat Image Recognition & Retrieval
+
+> 面向座椅工程师的座椅图片检索模块，后期作为 AutoScope 的一个功能模块持续开发。
+>
+> A seat-image recognition and retrieval module for seat engineers, developed as a feature module of AutoScope.
+
+## 定位
+
+给定车型（车系/车款）和座位位置，从汽车之家座椅图库获取对应座椅图片，并支持：
+
+- 新车型图库按需抓取（无需预先存在车型标注数据库）；
+- 主驾驶、副驾驶、后排左/右等座位图片检索；
+- VLM 离线预标注与人工复核；
+- DINOv2/CLIP embedding 粗筛；
+- 后续扩展腿托、零重力等座椅功能状态。
+
+本模块初期由座椅工程师发起，目标是把“看座椅图片”从人工翻图变成可复用的检索流程，并接入 AutoScope 的车型解析、配置数据和图片工作流。
+
+## 与 AutoScope 的关系
+
+- AutoScope 负责车系/车款解析、配置表、销量与官方图片；
+- `seat-images/` 负责座椅图库的语义索引、座位检索和图片复核；
+- 当前按独立模块开发，后续合并到 AutoScope 主流程中，通过车系 ID、车款 ID 和图片 URL 对接。
+
+## 当前进度（2026-12-19）
+
+- **L9 / ES9 数据**：L9 302 张图库、120 张标注；ES9 1,095 张图库、150 张随机样本、37 张标注。
+- **VLM 试点**：使用 `deepseek/deepseek-flash` 对 ES9 未标注图片做 28 张预标注；盲测 viewpoint 6/10、row_position 5/10，适合粗筛，不适合最终标签。
+- **M9 Ultimate 测试**：抓取车系 7207 座椅图库 1,434 张，筛选 Ultimate 547 张，定位到 3 个 Ultimate 车款的主驾驶座椅照片。
+- **Embedding 检索**：DINOv2-small ONNX q4 + 7 张 L9/ES9 主驾参考图；M9 Ultimate 547 张排序耗时约 15 秒 CPU、API token 0；Top-10 人工抽检 10/10 为主驾。
+- **成本审计**：VLM 直用与自训练/embedding 对比、旧报告 token 口径复核。
+
+详细记录见 `docs/`。
+
+## 技术路径
+
+```text
+新车型名称 / 车系 ID / 车款
+        ↓
+1. 抓取汽车之家 cat=3 车厢座椅图库元数据 + 缩略图
+        ↓
+2. 规范化 series_id / specid / spec_name / picid / gallery_order
+        ↓
+3. 视觉检索：
+   - Embedding 粗筛：DINOv2 / CLIP / SigLIP（本地，0 API token）
+   - VLM 离线预标注：结构化字段 + 置信度
+        ↓
+4. 按座位排序 Top-K
+        ↓
+5. 人工/VLM 复核低置信、后排左/右、腿托/零重力细节
+        ↓
+6. 积累样本 → 冻结 backbone 训练轻量分类头
+```
+
+### 标签字段
+
+- `viewpoint`：前排全览 / 前排3/4斜侧 / 主驾局部 / 二排全景 / 三排全景 / 尾门向前 / 门板按键 / 座椅功能特写 / 其它
+- `row_position`：主驾 / 副驾 / 二排 / 三排 / 多排混合 / 未知 / 待人工
+- `seat_position`：主驾 / 副驾 / 后排左 / 后排右 / 多座 / 无法判断（逐步补充）
+- `legrest_state`、`zero_gravity_state`：按配置先验 + 图像证据联合判断
+
+## 目录结构
+
+```text
+seat-images/
+  scripts/                     抓取、清单、标注包、embedding 查询
+  scripts/fetch_seat_images.mjs       汽车之家座椅图库抓取
+  scripts/seat_embedding_query.py     通用 embedding 检索
+  scripts/embed_seat_images.py        M9 专项验证脚本
+  docs/                        调研、成本审计、方案与试点报告
+  inputs/annotations/          已有标注 CSV
+  outputs/                     预标注、M9 结果、小型索引
+  examples/aito-m9-ultimate/   M9 测试 manifest 与排序结果
+  examples/references/         通用参考图（主驾）
+  models/dinov2-small/         模型配置（ONNX 权重需按需下载）
+  requirements.txt
+```
+
+## 快速开始
+
+```bash
+cd seat-images
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+### 下载 DINOv2 ONNX 模型
+
+```bash
+mkdir -p models/dinov2-small
+curl -L 'https://hf-mirror.com/Xenova/dinov2-small/resolve/main/onnx/model_q4.onnx' \
+  -o models/dinov2-small/model_q4.onnx
+```
+
+### 抓取新车型图库
+
+```bash
+node scripts/fetch_seat_images.mjs \
+  --series-id 7207 \
+  --out outputs/m9-gallery.json \
+  --download-thumbnails examples/aito-m9-ultimate/images
+```
+
+### Embedding 检索示例
+
+```bash
+.venv/bin/python scripts/seat_embedding_query.py \
+  --manifest examples/aito-m9-ultimate/manifest-ultimate.json \
+  --images examples/aito-m9-ultimate/images \
+  --reference-dir examples/references \
+  --out examples/aito-m9-ultimate/embedding-ranking-generic.json \
+  --top-k 20
+```
+
+> `examples/aito-m9-ultimate/images` 为图库缩略图，体积较大，不纳入 Git；请先通过抓取脚本下载。
+> 参考图位于 `examples/references/main-driver/`，来自 L9/ES9 主驾全览样本。
+
+## 当前限制与下一步
+
+- 参考集目前只有主驾驶；需要补充副驾、后排左/右、三排；
+- 现有有效标注仍偏少，暂不训练大模型；先做 embedding 检索 + VLM 复核；
+- 需要按车系隔离的测试集和 Top-K 指标；
+- 与 AutoScope 合并时复用其车型解析、配置表和图片工作流。
+
+## English Summary
+
+Seat Image Recognition & Retrieval is a seat-engineer-oriented module of AutoScope. It fetches a new model's Autohome seat gallery, builds a lightweight index, and retrieves seat photos by vehicle and seat position using VLM pre-labeling and local DINOv2/CLIP embedding retrieval. The module can run standalone and is designed to merge with AutoScope's series/spec/configuration and image workflows.
