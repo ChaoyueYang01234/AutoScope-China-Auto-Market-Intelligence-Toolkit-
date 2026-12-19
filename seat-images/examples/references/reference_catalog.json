@@ -2,47 +2,11 @@
   {
     "label": "main-driver",
     "row_position": "主驾",
-    "viewpoint": "主驾局部",
-    "picid": "13053269",
-    "spec_name": "理想汽车 理想L9 2026款 Livis",
-    "series_id": "6576",
-    "file": "main-driver/13053269.jpg"
-  },
-  {
-    "label": "main-driver",
-    "row_position": "主驾",
     "viewpoint": "前排3/4斜侧",
     "picid": "13053268",
     "spec_name": "理想汽车 理想L9 2026款 Livis",
     "series_id": "6576",
     "file": "main-driver/13053268.jpg"
-  },
-  {
-    "label": "main-driver",
-    "row_position": "主驾",
-    "viewpoint": "主驾局部",
-    "picid": "13053259",
-    "spec_name": "理想汽车 理想L9 2026款 Livis",
-    "series_id": "6576",
-    "file": "main-driver/13053259.jpg"
-  },
-  {
-    "label": "main-driver",
-    "row_position": "主驾",
-    "viewpoint": "主驾局部",
-    "picid": "13053257",
-    "spec_name": "理想汽车 理想L9 2026款 Livis",
-    "series_id": "6576",
-    "file": "main-driver/13053257.jpg"
-  },
-  {
-    "label": "main-driver",
-    "row_position": "主驾",
-    "viewpoint": "主驾局部",
-    "picid": "13053256",
-    "spec_name": "理想汽车 理想L9 2026款 Livis",
-    "series_id": "6576",
-    "file": "main-driver/13053256.jpg"
   },
   {
     "label": "second-row",
@@ -63,13 +27,13 @@
     "file": "second-row/13053250.jpg"
   },
   {
-    "label": "third-row",
+    "label": "third-row-front",
     "row_position": "三排",
     "viewpoint": "三排全景",
     "picid": "13053221",
     "spec_name": "理想汽车 理想L9 2026款 Livis",
     "series_id": "6576",
-    "file": "third-row/13053221.jpg"
+    "file": "third-row-front/13053221.jpg"
   },
   {
     "label": "front-passenger",
@@ -126,13 +90,13 @@
     "file": "second-row/13154189.jpg"
   },
   {
-    "label": "third-row",
+    "label": "third-row-front",
     "row_position": "三排",
     "viewpoint": "三排全景",
     "picid": "13154176",
     "spec_name": "理想汽车 理想L9 2026款 Ultra",
     "series_id": "6576",
-    "file": "third-row/13154176.jpg"
+    "file": "third-row-front/13154176.jpg"
   },
   {
     "label": "front-passenger",
@@ -153,31 +117,31 @@
     "file": "front-passenger/13154174.jpg"
   },
   {
-    "label": "third-row",
+    "label": "third-row-rear",
     "row_position": "三排",
     "viewpoint": "尾门向前",
     "picid": "13154162",
     "spec_name": "理想汽车 理想L9 2026款 Ultra",
     "series_id": "6576",
-    "file": "third-row/13154162.jpg"
+    "file": "third-row-rear/13154162.jpg"
   },
   {
-    "label": "third-row",
+    "label": "third-row-rear",
     "row_position": "三排",
     "viewpoint": "尾门向前",
     "picid": "13154161",
     "spec_name": "理想汽车 理想L9 2026款 Ultra",
     "series_id": "6576",
-    "file": "third-row/13154161.jpg"
+    "file": "third-row-rear/13154161.jpg"
   },
   {
-    "label": "third-row",
+    "label": "third-row-rear",
     "row_position": "三排",
     "viewpoint": "尾门向前",
     "picid": "13154160",
     "spec_name": "理想汽车 理想L9 2026款 Ultra",
     "series_id": "6576",
-    "file": "third-row/13154160.jpg"
+    "file": "third-row-rear/13154160.jpg"
   },
   {
     "label": "main-driver",
@@ -198,22 +162,22 @@
     "file": "main-driver/13060895.jpg"
   },
   {
-    "label": "third-row",
+    "label": "third-row-rear",
     "row_position": "三排",
     "viewpoint": "尾门向前",
     "picid": "12869840",
     "spec_name": "蔚来 蔚来ES9 2026款 102kWh 地平线中岛特别版",
     "series_id": "8509",
-    "file": "third-row/12869840.jpg"
+    "file": "third-row-rear/12869840.jpg"
   },
   {
-    "label": "third-row",
+    "label": "third-row-rear",
     "row_position": "三排",
     "viewpoint": "尾门向前",
     "picid": "12869838",
     "spec_name": "蔚来 蔚来ES9 2026款 102kWh 地平线中岛特别版",
     "series_id": "8509",
-    "file": "third-row/12869838.jpg"
+    "file": "third-row-rear/12869838.jpg"
   },
   {
     "label": "front-passenger",
@@ -279,12 +243,12 @@
     "file": "second-row/13033819.jpg"
   },
   {
-    "label": "third-row",
+    "label": "third-row-front",
     "row_position": "三排",
     "viewpoint": "三排全景",
     "picid": "13033783",
     "spec_name": "蔚来 蔚来ES9 2026款 102kWh 行政中岛豪华版",
     "series_id": "8509",
-    "file": "third-row/13033783.jpg"
+    "file": "third-row-front/13033783.jpg"
   }
 ]

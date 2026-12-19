@@ -2,17 +2,24 @@
 """Build seat reference folders from existing annotations.
 
 No new human labeling: reuses existing row_position/viewpoint labels.
+Split third-row references into front-facing full view and tailgate/rear view.
 """
-import argparse, csv, shutil
+import argparse, csv, shutil, json
 from pathlib import Path
+from collections import Counter
 
-ROW_TO_LABEL = {
-    '主驾': 'main-driver',
-    '副驾': 'front-passenger',
-    '二排': 'second-row',
-    '三排': 'third-row',
-}
-SEAT_VIEWPOINTS = {'前排全览','前排3/4斜侧','主驾局部','副驾局部','二排全景','三排全景','尾门向前'}
+def label_for(row, vp):
+    if row == '主驾' and vp in {'前排全览', '前排3/4斜侧'}:
+        return 'main-driver'
+    if row == '副驾' and vp in {'前排全览', '前排3/4斜侧'}:
+        return 'front-passenger'
+    if row == '二排' and vp == '二排全景':
+        return 'second-row'
+    if row == '三排' and vp == '三排全景':
+        return 'third-row-front'
+    if row == '三排' and vp == '尾门向前':
+        return 'third-row-rear'
+    return None
 
 def main():
     ap = argparse.ArgumentParser()
@@ -29,7 +36,8 @@ def main():
             for r in csv.DictReader(f):
                 row = (r.get('row_position') or '').strip()
                 vp = (r.get('viewpoint') or '').strip()
-                if row not in ROW_TO_LABEL or vp not in SEAT_VIEWPOINTS:
+                label = label_for(row, vp)
+                if not label:
                     continue
                 picid = (r.get('picid') or r.get('pic_id') or '').strip()
                 if not picid or picid in seen:
@@ -37,7 +45,6 @@ def main():
                 matches = list(args.images_root.rglob(picid + '.jpg'))
                 if not matches:
                     continue
-                label = ROW_TO_LABEL[row]
                 dest = args.out / label / (picid + '.jpg')
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(matches[0], dest)
@@ -49,9 +56,7 @@ def main():
                     'file': str(dest.relative_to(args.out))
                 })
     if args.catalog:
-        import json
         args.catalog.write_text(json.dumps(catalog, ensure_ascii=False, indent=2))
-    from collections import Counter
     print('copied', len(catalog), 'references')
     print(Counter(x['label'] for x in catalog))
     print(Counter(x['viewpoint'] for x in catalog))
