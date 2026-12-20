@@ -18,7 +18,10 @@ def main():
     ap.add_argument('--reference-dir', type=Path, default=MODULE/'examples/references')
     ap.add_argument('--model', type=Path, default=MODULE/'models/dinov2-small/model_q4.onnx')
     ap.add_argument('--top-k', type=int, default=10)
-    ap.add_argument('--label', action='append', help='Only output this reference label; repeatable')
+    ap.add_argument('--label', action='append', help='Only query this reference label; repeatable')
+    ap.add_argument('--pool', choices=['mean', 'max'], default='mean')
+    ap.add_argument('--min-score', type=float, default=0.0)
+    ap.add_argument('--min-margin', type=float, default=0.0)
     ap.add_argument('--skip-fetch', action='store_true', help='Do not run fetch_seat_images.mjs')
     args = ap.parse_args()
 
@@ -42,13 +45,21 @@ def main():
     cmd = [sys.executable, str(MODULE/'scripts/seat_embedding_query.py'),
            '--manifest', str(manifest), '--images', str(images),
            '--reference-dir', str(args.reference_dir),
-           '--model', str(args.model), '--out', str(out), '--top-k', str(args.top_k)]
+           '--model', str(args.model), '--out', str(out), '--top-k', str(args.top_k),
+           '--pool', args.pool, '--min-score', str(args.min_score), '--min-margin', str(args.min_margin)]
+    for lab in args.label or []:
+        cmd += ['--label', lab]
     run(cmd)
     result = json.loads(out.read_text())
     for label, info in result['labels'].items():
         if args.label and label not in args.label:
             continue
-        print(f"\n[{label}] top{args.top_k}:")
+        flag = ''
+        if not info.get('matched', True):
+            flag = '  [NO_MATCH: top1 below min-score]'
+        elif info.get('ambiguous', False):
+            flag = '  [AMBIGUOUS: margin below min-margin]'
+        print(f"\n[{label}] top{args.top_k} (refs={info.get('reference_count')}, top1={info.get('top1_score', 0):.3f}, margin={info.get('margin', 0):.3f}){flag}:")
         for x in info['top_k']:
             print(f"  {x['rank']:>2}  picid={x['picid']}  order={x.get('gallery_order')}  score={x['score']:.3f}  {x.get('spec_name') or ''}")
 

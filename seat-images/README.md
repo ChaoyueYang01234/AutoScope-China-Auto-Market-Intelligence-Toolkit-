@@ -74,7 +74,7 @@ seat-images/
   inputs/annotations/          已有标注 CSV
   outputs/                     预标注、M9 结果、小型索引
   examples/aito-m9-ultimate/   M9 测试 manifest 与排序结果
-  examples/references/         通用参考图（主驾/副驾/二排/三排正面/三排尾门）
+  examples/references/         通用参考图 + tag_catalog.json（6 个标签）
   models/dinov2-small/         模型配置（ONNX 权重需按需下载）
   requirements.txt
 ```
@@ -115,6 +115,27 @@ node scripts/fetch_seat_images.mjs \
   --top-k 20
 ```
 
+### 新增查询标签（无需训练/改代码）
+
+1. 在 `examples/references/` 下新建标签文件夹，如 `second-row-center-armrest/`，放入 3～5 张以上人工确认正确的参考图（尽量覆盖不同颜色、角度、状态）；
+2. 在 `examples/references/tag_catalog.json` 中登记该标签的 `description` 与维度（`row / position / view / state`）；
+3. 校验参考集：`python scripts/check_reference_set.py`；
+4. 用 `--label second-row-center-armrest` 只查询该标签。
+
+### 置信度与无匹配
+
+```bash
+.venv/bin/python scripts/seat_embedding_query.py \
+  --manifest work/es8-5seat-test/manifest-5seat.json \
+  --images work/es8-5seat-test/images \
+  --reference-dir examples/references \
+  --out work/es8-5seat-test/rank.json \
+  --top-k 20 --label second-row-center-armrest \
+  --min-score 0.85 --min-margin 0.01
+```
+
+结果 JSON 中每个标签带 `top1_score / margin / matched / ambiguous`，低于阈值时标记为 NO_MATCH/AMBIGUOUS，不会硬返回错误图。
+
 ### 一键抓取新车型并检索
 
 ```bash
@@ -132,7 +153,9 @@ node scripts/fetch_seat_images.mjs \
 
 ## 当前限制与下一步
 
-- 参考集目前只有主驾驶；需要补充副驾、后排左/右、三排；
+- 参考集覆盖主驾/副驾/二排/三排正面/三排尾门/二排中央扶手共 6 个标签、37 张参考图；
+- 状态维度（直立 vs 放倒）尚未正式拆出，放倒照片仍可能混入 Top-K；
+- 置信度阈值需按标签校准（图库连拍会导致 Top-1/Top-2 分差很小）；
 - 现有有效标注仍偏少，暂不训练大模型；先做 embedding 检索 + VLM 复核；
 - 需要按车系隔离的测试集和 Top-K 指标；
 - 与 AutoScope 合并时复用其车型解析、配置表和图片工作流。

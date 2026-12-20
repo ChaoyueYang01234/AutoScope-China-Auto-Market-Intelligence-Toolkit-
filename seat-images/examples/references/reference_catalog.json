@@ -250,5 +250,86 @@
     "spec_name": "蔚来 蔚来ES9 2026款 102kWh 行政中岛豪华版",
     "series_id": "8509",
     "file": "third-row-front/13033783.jpg"
+  },
+  {
+    "label": "second-row-center-armrest",
+    "row_position": "二排",
+    "viewpoint": "中央扶手特写",
+    "picid": "13194128",
+    "spec_name": "蔚来 蔚来ES8 2026款 五座行政签名版",
+    "series_id": 4427,
+    "file": "second-row-center-armrest/13194128.jpg"
+  },
+  {
+    "label": "second-row-center-armrest",
+    "row_position": "二排",
+    "viewpoint": "中央扶手特写",
+    "picid": "13195565",
+    "spec_name": "蔚来 蔚来ES8 2026款 五座行政签名版",
+    "series_id": 4427,
+    "file": "second-row-center-armrest/13195565.jpg"
+  },
+  {
+    "label": "second-row-center-armrest",
+    "row_position": "二排",
+    "viewpoint": "中央扶手特写",
+    "picid": "13204219",
+    "spec_name": "蔚来 蔚来ES8 2026款 五座行政签名版",
+    "series_id": 4427,
+    "file": "second-row-center-armrest/13204219.jpg"
+  },
+  {
+    "label": "second-row-center-armrest",
+    "row_position": "二排",
+    "viewpoint": "中央扶手特写",
+    "picid": "13207430",
+    "spec_name": "蔚来 蔚来ES8 2026款 五座行政签名版",
+    "series_id": 4427,
+    "file": "second-row-center-armrest/13207430.jpg"
+  },
+  {
+    "label": "second-row-center-armrest",
+    "row_position": "二排",
+    "viewpoint": "中央扶手特写",
+    "picid": "13207470",
+    "spec_name": "蔚来 蔚来ES8 2026款 五座行政签名版",
+    "series_id": 4427,
+    "file": "second-row-center-armrest/13207470.jpg"
+  },
+  {
+    "label": "second-row-center-armrest",
+    "row_position": "二排",
+    "viewpoint": "中央扶手特写",
+    "picid": "13244652",
+    "spec_name": "蔚来 蔚来ES8 2026款 五座行政豪华版",
+    "series_id": 4427,
+    "file": "second-row-center-armrest/13244652.jpg"
+  },
+  {
+    "label": "second-row-center-armrest",
+    "row_position": "二排",
+    "viewpoint": "中央扶手特写",
+    "picid": "13275720",
+    "spec_name": "蔚来 蔚来ES8 2026款 五座行政豪华版",
+    "series_id": 4427,
+    "file": "second-row-center-armrest/13275720.jpg"
+  },
+  {
+    "label": "second-row-center-armrest",
+    "row_position": "二排",
+    "viewpoint": "中央扶手特写",
+    "picid": "13733816",
+    "spec_name": "蔚来 蔚来ES8 2026款 五座玄金揽月特别版",
+    "series_id": 4427,
+    "file": "second-row-center-armrest/13733816.jpg"
+  },
+  {
+    "label": "second-row-center-armrest",
+    "row_position": "二排",
+    "viewpoint": "中央扶手特写",
+    "picid": "user-reference",
+    "spec_name": null,
+    "series_id": "4427",
+    "file": "second-row-center-armrest/user-reference.png"
   }
 ]
