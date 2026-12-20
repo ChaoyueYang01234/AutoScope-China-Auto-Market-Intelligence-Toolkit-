@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "name": "es8-6seat-third-row-front",
+      "manifest": "work/es8-test/manifest-es8-top.json",
+      "images": "work/es8-test/images",
+      "spec_ids": [
+        79793
+      ],
+      "label": "third-row-front",
+      "expected_top1_any": [
+        13706667
+      ],
+      "expected_topk_any": [
+        13706667
+      ],
+      "top_k": 5
+    },
+    {
+      "name": "es8-6seat-third-row-rear",
+      "manifest": "work/es8-test/manifest-es8-top.json",
+      "images": "work/es8-test/images",
+      "spec_ids": [
+        79793
+      ],
+      "label": "third-row-rear",
+      "expected_top1_any": [
+        13706629
+      ],
+      "expected_topk_any": [
+        13706629
+      ],
+      "top_k": 5
+    },
+    {
+      "name": "es8-5seat-center-armrest",
+      "manifest": "work/es8-5seat-test/manifest-5seat.json",
+      "images": "work/es8-5seat-test/images",
+      "label": "second-row-center-armrest",
+      "expected_top1_any": [
+        13275720,
+        13204219,
+        13207430,
+        13244652,
+        13195549
+      ],
+      "expected_topk_any": [
+        13275720,
+        13204219,
+        13207430,
+        13244652,
+        13195549
+      ],
+      "top_k": 5
+    }
+  ]
+}

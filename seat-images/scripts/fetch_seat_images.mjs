@@ -18,10 +18,14 @@ const perSpec = Number(value('--per-spec', '0'));
 const randomSeed = value('--random-seed', null);
 const base = (value('--browserless') || process.env.BROWSERLESS_URL || 'http://browserless:3000').replace(/\/$/, '');
 const delayMs = Number(value('--delay-ms', '120'));
+const pageConcurrency = Math.max(1, Number(value('--page-concurrency', '4')));
 const maxPages = Number(value('--max-pages', '100'));
+const concurrency = Math.max(1, Number(value('--concurrency', '8')));
+const specIdsArg = value('--spec-ids', '');
+const specIds = new Set(specIdsArg ? specIdsArg.split(',').map((x) => x.trim()).filter(Boolean) : []);
 
 if (!seriesId || !/^\d+$/.test(seriesId) || !outFile) {
-  console.error('Usage: node scripts/fetch_seat_images.mjs --series-id <id> --out <manifest.json> [--download-thumbnails <dir>] [--browserless http://browserless:3000]');
+  console.error('Usage: node scripts/fetch_seat_images.mjs --series-id <id> --out <manifest.json> [--download-thumbnails <dir>] [--spec-ids 78270,80065] [--concurrency 8] [--page-concurrency 4] [--browserless http://browserless:3000]');
   process.exit(2);
 }
 
@@ -104,36 +108,46 @@ function parseItems(html, page) {
 async function saveThumbnails(items) {
   await fs.mkdir(imagesDir, { recursive: true });
   const failed = [];
-  for (let i = 0; i < items.length; i++) {
-    const item = items[i];
-    const dest = path.join(imagesDir, `${item.picid}.jpg`);
-    try {
+  let nextIndex = 0;
+  let finished = 0;
+  const total = items.length;
+  async function worker() {
+    while (true) {
+      const i = nextIndex++;
+      if (i >= total) return;
+      const item = items[i];
+      const dest = path.join(imagesDir, `${item.picid}.jpg`);
       try {
-        const existing = await fs.readFile(dest);
-        if (existing.length > 1000) {
-          item.local_path = dest;
-          item.thumbnail_bytes = existing.length;
-          continue;
-        }
-      } catch {}
-      const r = await fetch(item.thumb, {
-        headers: { 'user-agent': 'Mozilla/5.0', referer: 'https://car.autohome.com.cn/' },
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const bytes = Buffer.from(await r.arrayBuffer());
-      if (bytes.length < 1000) throw new Error(`unexpectedly small response (${bytes.length} bytes)`);
-      await fs.writeFile(dest, bytes);
-      item.local_path = dest;
-      item.thumbnail_bytes = bytes.length;
-    } catch (error) {
-      failed.push({ picid: item.picid, url: item.thumb, error: error.message });
+        try {
+          const existing = await fs.readFile(dest);
+          if (existing.length > 1000) {
+            item.local_path = dest;
+            item.thumbnail_bytes = existing.length;
+            finished++;
+            continue;
+          }
+        } catch {}
+        const r = await fetch(item.thumb, {
+          headers: { 'user-agent': 'Mozilla/5.0', referer: 'https://car.autohome.com.cn/' },
+          signal: AbortSignal.timeout(20000),
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const bytes = Buffer.from(await r.arrayBuffer());
+        if (bytes.length < 1000) throw new Error(`unexpectedly small response (${bytes.length} bytes)`);
+        await fs.writeFile(dest, bytes);
+        item.local_path = dest;
+        item.thumbnail_bytes = bytes.length;
+      } catch (error) {
+        failed.push({ picid: item.picid, url: item.thumb, error: error.message });
+      }
+      finished++;
+      if (finished % 50 === 0 || finished === total) {
+        console.log(`downloaded ${finished}/${total}; failures=${failed.length}`);
+      }
+      if (delayMs > 0) await sleep(delayMs);
     }
-    if ((i + 1) % 20 === 0 || i + 1 === items.length) {
-      console.log(`downloaded ${i + 1}/${items.length}; failures=${failed.length}`);
-    }
-    if (delayMs > 0) await sleep(delayMs);
   }
+  await Promise.all(Array.from({ length: Math.min(concurrency, Math.max(1, total)) }, () => worker()));
   return failed;
 }
 
@@ -145,11 +159,24 @@ try {
   if (pages > maxPages) throw new Error(`Refusing unexpected page count ${pages} (max ${maxPages})`);
   console.log(`series=${seriesId} category=3 total=${total} pages=${pages}`);
   const items = parseItems(first, 1);
-  for (let page = 2; page <= pages; page++) {
-    await sleep(delayMs);
-    const html = await pageHtml(page);
-    items.push(...parseItems(html, page));
-    console.log(`indexed page ${page}/${pages}; rows=${items.length}`);
+  if (pages > 1) {
+    const perPage = new Array(pages + 1).fill(null);
+    perPage[1] = parseItems(first, 1);
+    let nextPage = 2;
+    let indexed = 1;
+    async function pageWorker() {
+      while (true) {
+        const page = nextPage++;
+        if (page > pages) return;
+        if (delayMs > 0) await sleep(delayMs);
+        const html = await pageHtml(page);
+        perPage[page] = parseItems(html, page);
+        indexed++;
+        console.log(`indexed page ${page}/${pages}; pages_done=${indexed}`);
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(pageConcurrency, pages - 1) }, () => pageWorker()));
+    for (let page = 2; page <= pages; page++) items.push(...perPage[page]);
   }
   const ids = new Set();
   const unique = [];
@@ -163,6 +190,10 @@ try {
     throw new Error(`Gallery count mismatch: page count says ${total}, parsed ${unique.length}; refusing to write an incomplete manifest`);
   }
   let selected = unique;
+  if (specIds.size > 0) {
+    selected = selected.filter((item) => specIds.has(String(item.specid)));
+    if (selected.length === 0) throw new Error(`No gallery items matched --spec-ids ${[...specIds].join(',')}`);
+  }
   if (randomSeed !== null) {
     let seed = Number(randomSeed) >>> 0;
     const random = () => {

@@ -117,6 +117,9 @@ node scripts/fetch_seat_images.mjs \
 
 ### 新增查询标签（无需训练/改代码）
 
+> 推荐用法：把“典型拍摄角度 + 典型内容”做成一个标签文件夹（3～8 张，来自 ≥2 个车型、尽量覆盖不同颜色/状态），
+> 批量检索会对每个车型返回相似图 Top-K。参考图越“典型”（多车型都有），跨车型越稳定。
+
 1. 在 `examples/references/` 下新建标签文件夹，如 `second-row-center-armrest/`，放入 3～5 张以上人工确认正确的参考图（尽量覆盖不同颜色、角度、状态）；
 2. 在 `examples/references/tag_catalog.json` 中登记该标签的 `description` 与维度（`row / position / view / state`）；
 3. 校验参考集：`python scripts/check_reference_set.py`；
@@ -135,6 +138,29 @@ node scripts/fetch_seat_images.mjs \
 ```
 
 结果 JSON 中每个标签带 `top1_score / margin / matched / ambiguous`，低于阈值时标记为 NO_MATCH/AMBIGUOUS，不会硬返回错误图。
+
+### 批量获取多车型图片（模板式检索）
+
+```bash
+# targets 示例见 examples/batch_targets_demo.json
+.venv/bin/python scripts/batch_retrieval.py \
+  --targets examples/batch_targets_demo.json \
+  --out-dir work/batch-demo \
+  --top-k 10 --save-topk 3
+```
+
+- 每个车型自动抓取图库（支持 `spec_ids` 过滤到具体车款）、下载缩略图、计算 embedding（带共享缓存，重跑只算新增图片）、按所有参考标签排序；
+- `--save-topk N` 下载每个标签 Top-N 原图到 `<target>/top/<label>/`；
+- 输出 `<target>/ranking.json`、`<target>/review.html`（可直接打开人工复核）、顶层 `batch-summary.csv/json`；
+- 单个车型失败不会中断批次，错误汇总在 `batch-summary.json.errors`；
+- 缩略图下载已并发化（`--concurrency 8`），500 张图库约 1 分钟内完成；
+- 查询阶段 0 LLM token，只消耗 CPU。
+
+### 回归测试
+
+```bash
+.venv/bin/python scripts/eval_retrieval.py --cases examples/eval/cases.json
+```
 
 ### 一键抓取新车型并检索
 
