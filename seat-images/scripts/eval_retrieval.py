@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Run regression cases against the retrieval pipeline and report hit rates.
+"""Run regression cases against the retrieval pipeline and report verdict hit rates.
 
 Cases JSON:
 {"cases": [
   {"name": "ES8 六座 第三排正面", "manifest": "work/es8-test/manifest-es8-top.json",
    "images": "work/es8-test/images", "spec_ids": ["79793"], "label": "third-row-front",
-   "expected_top1_any": [13706667], "expected_topk_any": [13706667], "top_k": 5}
+   "expected_top1_any": [13706667], "expected_topk_any": [13706667], "top_k": 5},
+  {"name": "ES8 五座 无第三排", "manifest": "work/es8-5seat-test/manifest-5seat.json",
+   "images": "work/es8-5seat-test/images", "label": "third-row-front",
+   "expect_verdict": "not_applicable"}
 ]}
-Paths are relative to the seat-images module root. `expected_top1_any` accepts any listed picid at rank 1;
-`expected_topk_any` accepts any listed picid within top-K.
+Expected verdict values: accepted / needs_review / no_match / not_applicable.
+Optional per-case min_score / review_min override catalog thresholds (for testing rejection).
 """
 import argparse, json, subprocess, sys
 from pathlib import Path
@@ -40,22 +43,34 @@ def main():
                '--cache', str(cache)]
         if c.get('spec_ids'):
             cmd += ['--spec-ids', ','.join(str(x) for x in c['spec_ids'])]
+        if c.get('min_score') is not None:
+            cmd += ['--min-score', str(c['min_score'])]
+        if c.get('review_min') is not None:
+            cmd += ['--review-min', str(c['review_min'])]
         p = subprocess.run(cmd, text=True, capture_output=True)
         if p.returncode != 0:
-            results.append({'name': c['name'], 'label': label, 'error': p.stderr[-1000:] or p.stdout[-1000:]})
+            results.append({'name': c['name'], 'label': label, 'passed': False, 'error': p.stderr[-1000:] or p.stdout[-1000:]})
+            print('FAIL', c['name'], 'error', flush=True)
             continue
         r = json.loads(out_json.read_text())
         info = r['labels'][label]
         top = [int(x['picid']) for x in info['top_k']]
         exp1 = [int(x) for x in c.get('expected_top1_any', [])]
         expk = [int(x) for x in c.get('expected_topk_any', [])]
-        top1_ok = (not exp1) or (bool(top) and top[0] in exp1)
-        topk_ok = (not expk) or any(x in expk for x in top)
-        results.append({'name': c['name'], 'label': label, 'top1_picid': top[0] if top else None,
-                        'top_k_picids': top, 'top1_ok': top1_ok, 'topk_ok': topk_ok,
-                        'score': round(info['top1_score'], 4), 'margin': round(info['margin'], 4)})
-        print(('PASS' if (top1_ok and topk_ok) else 'FAIL'), c['name'], label, top, flush=True)
-    passed = sum(1 for r in results if r.get('top1_ok') and r.get('topk_ok'))
+        expv = c.get('expect_verdict')
+        ok = True
+        if expv and info['verdict'] != expv:
+            ok = False
+        if exp1 and not (bool(top) and top[0] in exp1):
+            ok = False
+        if expk and not any(x in expk for x in top):
+            ok = False
+        results.append({'name': c['name'], 'label': label, 'verdict': info['verdict'],
+                        'top1_picid': top[0] if top else None,
+                        'top_k_picids': top, 'top1_score': info.get('top1_score'),
+                        'passed': ok})
+        print(('PASS' if ok else 'FAIL'), c['name'], label, info['verdict'], top, flush=True)
+    passed = sum(1 for r in results if r.get('passed'))
     summary = {'total': len(results), 'passed': passed, 'results': results}
     target = args.out or (out_dir/'eval-summary.json')
     target.write_text(json.dumps(summary, ensure_ascii=False, indent=2))

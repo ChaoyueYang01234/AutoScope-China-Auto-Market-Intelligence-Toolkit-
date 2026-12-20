@@ -133,11 +133,18 @@ node scripts/fetch_seat_images.mjs \
   --images work/es8-5seat-test/images \
   --reference-dir examples/references \
   --out work/es8-5seat-test/rank.json \
-  --top-k 20 --label second-row-center-armrest \
-  --min-score 0.85 --min-margin 0.01
+  --top-k 20 --label second-row-center-armrest
 ```
 
-结果 JSON 中每个标签带 `top1_score / margin / matched / ambiguous`，低于阈值时标记为 NO_MATCH/AMBIGUOUS，不会硬返回错误图。
+每个标签在 `tag_catalog.json` 配置 `min_score` 与 `review_min`，输出三级判定：
+
+- `accepted`：top1 ≥ min_score，通过；
+- `needs_review`：review_min ≤ top1 < min_score，需人工复核；
+- `no_match`：top1 < review_min，无匹配（淘汰，top_k 为空，不下载原图）；
+- `not_applicable`：按标签的 `requires.seat_count_in` 过滤后无适用车款（如五座车查第三排、六座车查五座中央扶手）。
+
+车款名无座数信息时，可在 targets 中配置 `spec_seats`（如 `{"76536":6,"77859":6}`）或传 `--spec-seats`；
+未知座数时高分结果会降级为 needs_review。详见 `docs/检索结果校验与淘汰规则_2026-12-20.md`。
 
 ### 批量获取多车型图片（模板式检索）
 
@@ -152,6 +159,7 @@ node scripts/fetch_seat_images.mjs \
 - 每个车型自动抓取图库（支持 `spec_ids` 过滤到具体车款）、下载缩略图、计算 embedding（带共享缓存，重跑只算新增图片）、按所有参考标签排序；
 - `--save-topk N` 下载每个标签 Top-N 原图到 `<target>/top/<label>/`；
 - 输出 `<target>/ranking.json`、`<target>/review.html`（可直接打开人工复核）、顶层 `batch-summary.csv/json`；
+- targets 可带 `spec_seats` 座位数映射；每个标签输出 verdict（accepted / needs_review / no_match / not_applicable）；
 - 单个车型失败不会中断批次，错误汇总在 `batch-summary.json.errors`；
 - 缩略图下载已并发化（`--concurrency 8`），500 张图库约 1 分钟内完成；
 - 查询阶段 0 LLM token，只消耗 CPU。

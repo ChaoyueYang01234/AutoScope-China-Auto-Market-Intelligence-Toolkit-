@@ -51,7 +51,15 @@ def write_review_html(workdir, ranking, labels_filter=None):
     for label, info in ranking['labels'].items():
         if labels_filter and label not in labels_filter:
             continue
-        lines.append(f'<h2>{label} (refs={info.get("reference_count")}, top1={info.get("top1_score", 0):.3f}, margin={info.get("margin", 0):.3f})</h2><div class="grid">')
+        verdict = info.get('verdict', 'accepted')
+        top1 = info.get('top1_score')
+        top1_txt = f'{top1:.3f}' if isinstance(top1, (int, float)) else 'N/A'
+        color = {'accepted': '#0a7', 'needs_review': '#c80', 'no_match': '#c00', 'not_applicable': '#888'}.get(verdict, '#333')
+        lines.append(f'<h2>{label} <span style="color:{color}">[{verdict}]</span> (refs={info.get("reference_count")}, top1={top1_txt}, margin={(info.get("margin") if info.get("margin") is not None else 0):.3f})</h2>')
+        if verdict in ('no_match', 'not_applicable'):
+            lines.append(f'<p style="color:{color}">{info.get("verdict_text", "")}：{info.get("reason", "")}</p>')
+            continue
+        lines.append('<div class="grid">')
         for x in info['top_k'][:9]:
             lines.append(f'<div class="card"><img src="images/{x["picid"]}.jpg" loading="lazy">'
                          f'<div>#{x["rank"]} picid={x["picid"]} <span class="score">score={x["score"]:.3f}</span></div>'
@@ -64,6 +72,8 @@ def save_top_images(manifest_items, ranking, images_dir, out_dir, topk, labels_f
     saved = []
     for label, info in ranking['labels'].items():
         if labels_filter and label not in labels_filter:
+            continue
+        if info.get('verdict') in ('no_match', 'not_applicable'):
             continue
         for x in info['top_k'][:topk]:
             it = man.get(str(x['picid'])) or {}
@@ -87,7 +97,8 @@ def main():
     ap.add_argument('--model', type=Path, default=MODULE/'models/dinov2-small/model_q4.onnx')
     ap.add_argument('--top-k', type=int, default=10)
     ap.add_argument('--label', action='append', help='Restrict to these labels; repeatable')
-    ap.add_argument('--min-score', type=float, default=0.0)
+    ap.add_argument('--min-score', type=float, default=None, help='Override per-label accept threshold')
+    ap.add_argument('--review-min', type=float, default=None, help='Override per-label review floor')
     ap.add_argument('--min-margin', type=float, default=0.0)
     ap.add_argument('--skip-fetch', action='store_true', help='Reuse existing gallery.json if present')
     ap.add_argument('--force-fetch', action='store_true', help='Refetch even if gallery.json exists')
@@ -109,6 +120,7 @@ def main():
         series_id = int(t['series_id'])
         name = t.get('name') or f'series-{series_id}'
         spec_ids = [str(x) for x in t.get('spec_ids', [])]
+        spec_seats = t.get('spec_seats') or {}
         labels = t.get('labels') or args.label or []
         workdir = args.out_dir / f"{series_id}-{slugify(name)}"
         workdir.mkdir(parents=True, exist_ok=True)
@@ -138,7 +150,13 @@ def main():
                    '--reference-dir', str(args.reference_dir), '--model', str(args.model),
                    '--out', str(ranking_out), '--top-k', str(args.top_k),
                    '--cache', str(cache),
-                   '--min-score', str(args.min_score), '--min-margin', str(args.min_margin)]
+                   '--min-margin', str(args.min_margin)]
+            if args.min_score is not None:
+                cmd += ['--min-score', str(args.min_score)]
+            if args.review_min is not None:
+                cmd += ['--review-min', str(args.review_min)]
+            if spec_seats:
+                cmd += ['--spec-seats', ','.join(f'{k}:{v}' for k, v in spec_seats.items())]
             if spec_ids:
                 cmd += ['--spec-ids', ','.join(spec_ids)]
             for lab in labels:
@@ -152,18 +170,22 @@ def main():
                 saved = save_top_images(manifest_items, ranking, images, workdir, args.save_topk, labels)
             for label, info in ranking['labels'].items():
                 top = info['top_k']
+                verdict = info.get('verdict', 'accepted')
                 summary.append({
                     'name': name, 'series_id': series_id,
                     'spec_ids': ';'.join(spec_ids),
                     'images': ranking.get('images'),
                     'label': label,
                     'reference_count': info.get('reference_count'),
-                    'top1_picid': top[0]['picid'] if top else '',
-                    'top1_score': round(info.get('top1_score', 0), 4),
-                    'margin': round(info.get('margin', 0), 4),
+                    'verdict': verdict,
+                    'verdict_text': info.get('verdict_text', ''),
+                    'reason': info.get('reason', ''),
+                    'top1_picid': top[0]['picid'] if (top and verdict in ('accepted', 'needs_review')) else '',
+                    'top1_score': round(info['top1_score'], 4) if info.get('top1_score') is not None else '',
+                    'margin': round(info['margin'], 4) if info.get('margin') is not None else '',
                     'matched': info.get('matched'),
                     'ambiguous': info.get('ambiguous'),
-                    'top5': ';'.join(str(x['picid']) for x in top[:5]),
+                    'top5': ';'.join(str(x['picid']) for x in top[:5]) if verdict in ('accepted', 'needs_review') else '',
                     'elapsed_s': round(time.time() - started, 1),
                 })
             print(f'[OK] {name} ({series_id}) images={ranking.get("images")} labels={len(ranking["labels"])} saved={len(saved)}', flush=True)

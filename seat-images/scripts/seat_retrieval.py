@@ -20,8 +20,10 @@ def main():
     ap.add_argument('--top-k', type=int, default=10)
     ap.add_argument('--label', action='append', help='Only query this reference label; repeatable')
     ap.add_argument('--pool', choices=['mean', 'max'], default='mean')
-    ap.add_argument('--min-score', type=float, default=0.0)
+    ap.add_argument('--min-score', type=float, default=None)
+    ap.add_argument('--review-min', type=float, default=None)
     ap.add_argument('--min-margin', type=float, default=0.0)
+    ap.add_argument('--spec-seats', default='', help='specid:seat_count overrides, e.g. 76536:6,77859:6')
     ap.add_argument('--skip-fetch', action='store_true', help='Do not run fetch_seat_images.mjs')
     args = ap.parse_args()
 
@@ -46,7 +48,13 @@ def main():
            '--manifest', str(manifest), '--images', str(images),
            '--reference-dir', str(args.reference_dir),
            '--model', str(args.model), '--out', str(out), '--top-k', str(args.top_k),
-           '--pool', args.pool, '--min-score', str(args.min_score), '--min-margin', str(args.min_margin)]
+           '--pool', args.pool, '--min-margin', str(args.min_margin)]
+    if args.min_score is not None:
+        cmd += ['--min-score', str(args.min_score)]
+    if args.review_min is not None:
+        cmd += ['--review-min', str(args.review_min)]
+    if args.spec_seats:
+        cmd += ['--spec-seats', args.spec_seats]
     for lab in args.label or []:
         cmd += ['--label', lab]
     run(cmd)
@@ -54,12 +62,12 @@ def main():
     for label, info in result['labels'].items():
         if args.label and label not in args.label:
             continue
-        flag = ''
-        if not info.get('matched', True):
-            flag = '  [NO_MATCH: top1 below min-score]'
-        elif info.get('ambiguous', False):
-            flag = '  [AMBIGUOUS: margin below min-margin]'
-        print(f"\n[{label}] top{args.top_k} (refs={info.get('reference_count')}, top1={info.get('top1_score', 0):.3f}, margin={info.get('margin', 0):.3f}){flag}:")
+        top1 = info.get('top1_score')
+        top1_txt = f"{top1:.3f}" if isinstance(top1, (int, float)) else 'N/A'
+        margin = info.get('margin')
+        margin_txt = f"{margin:.3f}" if isinstance(margin, (int, float)) else 'N/A'
+        print(f"\n[{label}] top{args.top_k} (refs={info.get('reference_count')}, top1={top1_txt}, margin={margin_txt}) "
+              f"[{info.get('verdict')}] {info.get('verdict_text', '')}: {info.get('reason', '')}")
         for x in info['top_k']:
             print(f"  {x['rank']:>2}  picid={x['picid']}  order={x.get('gallery_order')}  score={x['score']:.3f}  {x.get('spec_name') or ''}")
 
