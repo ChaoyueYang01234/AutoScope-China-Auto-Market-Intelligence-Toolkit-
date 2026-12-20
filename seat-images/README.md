@@ -156,12 +156,13 @@ node scripts/fetch_seat_images.mjs \
   --top-k 10 --save-topk 3
 ```
 
-- 每个车型自动抓取图库（支持 `spec_ids` 过滤到具体车款）、下载缩略图、计算 embedding（带共享缓存，重跑只算新增图片）、按所有参考标签排序；
-- `--save-topk N` 下载每个标签 Top-N 原图到 `<target>/top/<label>/`；
-- 输出 `<target>/ranking.json`、`<target>/review.html`（可直接打开人工复核）、顶层 `batch-summary.csv/json`；
-- targets 可带 `spec_seats` 座位数映射；每个标签输出 verdict（accepted / needs_review / no_match / not_applicable）；
-- 单个车型失败不会中断批次，错误汇总在 `batch-summary.json.errors`；
-- 缩略图下载已并发化（`--concurrency 8`），500 张图库约 1 分钟内完成；
+- 每个车型自动抓取图库（支持 `spec_ids` 过滤到具体车款）、下载缩略图、计算 embedding（每车型独立缓存，重跑只算新增图片）、按所有参考标签排序；
+- **多车型并行**：`--workers N`（默认 2）；**断点续跑**：`--resume` 跳过已有 ranking 的车型；
+- **超时重试**：`--fetch-timeout 900 --query-timeout 600 --fetch-retries 1`，失败只影响该车型；
+- `--save-topk N` 并发下载每个标签 Top-N 原图到 `<target>/top/<label>/`；
+- 每个车型目录含 `ranking.json`、`review.html`、`status.json`、`fetch.log`、`query.log`、`gallery.json`、`images/`；
+- 顶层 `batch-summary.csv/json` 在每个车型完成后原子更新；targets 可带 `spec_ids / spec_seats / labels`；
+- 非法 target（如 non-numeric series_id）启动校验时拦截；有 error 时进程退出码为 1；
 - 查询阶段 0 LLM token，只消耗 CPU。
 
 ### 回归测试

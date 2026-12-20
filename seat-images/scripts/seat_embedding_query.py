@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse, json, re, numpy as np, onnxruntime as ort
+import argparse, json, os, re, numpy as np, onnxruntime as ort
 from pathlib import Path
 from PIL import Image
 
@@ -117,6 +117,8 @@ def main():
     ap.add_argument('--spec-seats', default='',
                     help='Comma-separated specid:seat_count overrides, e.g. 76536:6,77859:6')
     ap.add_argument('--cache', type=Path, default=None)
+    ap.add_argument('--threads', type=int, default=int(os.environ.get('SEAT_EMBED_THREADS', '16')))
+    ap.add_argument('--inter-threads', type=int, default=2)
     args = ap.parse_args()
     spec_seats = {}
     for pair in (args.spec_seats or '').split(','):
@@ -140,8 +142,8 @@ def main():
     picids = [str(it['picid']) for it, _ in valid_items]
 
     opts = ort.SessionOptions()
-    opts.intra_op_num_threads = 16
-    opts.inter_op_num_threads = 2
+    opts.intra_op_num_threads = max(1, args.threads)
+    opts.inter_op_num_threads = max(1, args.inter_threads)
     sess = ort.InferenceSession(str(args.model), sess_options=opts, providers=['CPUExecutionProvider'])
 
     cache = load_cache(args.cache, args.model)
