@@ -87,6 +87,32 @@
           "5"
         ]
       }
+    },
+    "second-row-bench": {
+      "description": "五座车型第二排座椅整体/后排长条坐垫全景",
+      "dimensions": {
+        "row": "second",
+        "position": "bench",
+        "view": "full",
+        "state": "upright"
+      },
+      "min_score": 0.8,
+      "review_min": 0.75,
+      "requires": {
+        "seat_count_in": [
+          "5"
+        ]
+      }
+    },
+    "front-console": {
+      "description": "前排中央扶手/副仪表台（负样本，用于排除前排console误匹配）",
+      "dimensions": {
+        "row": "first",
+        "position": "center-console",
+        "view": "close-up"
+      },
+      "min_score": 0.85,
+      "review_min": 0.78
     }
   }
 }

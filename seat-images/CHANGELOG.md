@@ -1,5 +1,16 @@
 # Changelog — seat-images
 
+## 2026-12-21
+
+### Added
+- `examples/references/second-row-bench/`：8 张五座车型后排长条坐垫参考图，避免五座车型误用六座独立座椅标签。
+- `examples/references/front-console/`：6 张前排中央扶手/副仪表台负样本图，用于把后排中央扶手误匹配到的前排 console 候选过滤掉。
+- `tag_catalog.json` 新增 `second-row-bench`（5 座适用，min_score 0.80 / review_min 0.75）与 `front-console`（负样本标签，min_score 0.85 / review_min 0.78）。
+
+### Changed
+- 五座后排检索改用 `second-row-bench`；中央扶手候选结合 `second-row-center-armrest` 与 `front-console` 分数差做过滤，减少前排 console 与座椅放倒照片误召回。
+- `README.md` 更新标签表与参考集统计。
+
 ## 2026-12-20
 
 ### Added
