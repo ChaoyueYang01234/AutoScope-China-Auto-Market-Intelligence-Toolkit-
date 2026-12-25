@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+models/dinov2-small/*.onnx
+inputs/images/
+examples/aito-m9-ultimate/images
+examples/aito-m9-ultimate/images/
+examples/aito-m9-ultimate/originals/
+outputs/*.html
+outputs/*.zip
+outputs/*.xlsx

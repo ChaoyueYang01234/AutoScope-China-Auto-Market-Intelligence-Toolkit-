@@ -38,7 +38,8 @@ It is designed for quick model reviews, lightweight comparisons, refreshable veh
 - 标配、选配、无配置等状态的可视化标记；
 - 本地缓存、审计日志和失败原因记录；
 - 支持单车型、批量车型和全库刷新；
-- 上传接口与具体平台解耦，默认只生成本地结果。
+- 上传接口与具体平台解耦，默认只生成本地结果；
+- 座椅图库抓取、座位检索、可扩展参考图模板检索与多车型批量获取（`seat-images/`）。
 
 - Autohome configuration extraction with page de-obfuscation handling;
 - Series ledger and `series_id` resolution;
@@ -48,7 +49,16 @@ It is designed for quick model reviews, lightweight comparisons, refreshable veh
 - Visual markers for standard, optional, and unavailable equipment;
 - Local caching, audit logs, and explicit failure reporting;
 - Single-model, batch, and library refresh workflows;
-- Storage integration kept optional and separate from the core pipeline.
+- Storage integration kept optional and separate from the core pipeline;
+- Seat-gallery retrieval, extensible reference-template search, and multi-model batch fetching (`seat-images/`).
+
+## 扩展模块：座椅识图 / Extension: Seat Image Retrieval
+
+`seat-images/` 是面向座椅工程师的座椅识图与获取模块：给定车型和座位位置，从汽车之家座椅图库抓取并检索对应座椅照片。当前采用“配置事实（AutoScope 配置表）+ 图片事实（本地 DINOv2 参考图模板检索）”的低标注路线：新增查询标签只需增加参考图文件夹，查询阶段不消耗 LLM token；支持分数阈值判定（通过 / 需人工复核 / 无匹配 / 不适用）、座位数适用性过滤、多车型并行批量抓取（超时重试、断点续跑）以及人工复核页输出。模块可独立运行，后续与 AutoScope 的车系/车款解析、配置数据和图片工作流合并。
+
+The `seat-images/` module is a seat-image recognition and retrieval feature for seat engineers. Given a vehicle and seat position, it fetches and retrieves matching seat photos from the Autohome seat gallery. It uses a low-annotation route — configuration facts from AutoScope plus image facts from local DINOv2 reference-template retrieval. New query labels are added by dropping reference images into a folder; query time uses zero LLM tokens. It supports score-band verdicts (accepted / needs_review / no_match / not_applicable), seat-count applicability filtering, parallel multi-model batch retrieval with retries and resume, and human review pages. It runs standalone and is intended to merge with AutoScope's series/spec/configuration and image workflows.
+
+详见 / See: [seat-images/README.md](seat-images/README.md) · [模块变更记录 Changelog](seat-images/CHANGELOG.md)
 
 ## 依赖与安装 / Requirements and Installation
 

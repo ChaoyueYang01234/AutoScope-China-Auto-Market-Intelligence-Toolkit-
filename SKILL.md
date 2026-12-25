@@ -41,6 +41,11 @@ node scripts/fetch_sales.mjs --month YYYYMM
 python scripts/selftest.py
 ```
 
+## 扩展模块 / Extension Module
+
+- `seat-images/`：面向座椅工程师的座椅图库抓取、座位检索与 VLM/embedding 预标注模块。详见 `seat-images/README.md`。
+- `seat-images/` provides seat-gallery retrieval and seat-position search for seat engineers. See `seat-images/README.md`.
+
 ## 输出 / Outputs
 
 - 车型概览与 `series_id`；

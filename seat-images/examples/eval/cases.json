@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "name": "es8-6seat-third-row-front",
+      "manifest": "work/es8-test/manifest-es8-top.json",
+      "images": "work/es8-test/images",
+      "spec_ids": [
+        79793
+      ],
+      "label": "third-row-front",
+      "expected_top1_any": [
+        13706667
+      ],
+      "expected_topk_any": [
+        13706667
+      ],
+      "top_k": 5,
+      "expect_verdict": "accepted"
+    },
+    {
+      "name": "es8-6seat-third-row-rear",
+      "manifest": "work/es8-test/manifest-es8-top.json",
+      "images": "work/es8-test/images",
+      "spec_ids": [
+        79793
+      ],
+      "label": "third-row-rear",
+      "expected_top1_any": [
+        13706629
+      ],
+      "expected_topk_any": [
+        13706629
+      ],
+      "top_k": 5,
+      "expect_verdict": "accepted"
+    },
+    {
+      "name": "es8-5seat-center-armrest",
+      "manifest": "work/es8-5seat-test/manifest-5seat.json",
+      "images": "work/es8-5seat-test/images",
+      "label": "second-row-center-armrest",
+      "expected_top1_any": [
+        13275720,
+        13204219,
+        13207430,
+        13244652,
+        13195549
+      ],
+      "expected_topk_any": [
+        13275720,
+        13204219,
+        13207430,
+        13244652,
+        13195549
+      ],
+      "top_k": 5,
+      "expect_verdict": "accepted"
+    },
+    {
+      "name": "es8-5seat-third-row-front-not-applicable",
+      "manifest": "work/es8-5seat-test/manifest-5seat.json",
+      "images": "work/es8-5seat-test/images",
+      "label": "third-row-front",
+      "expect_verdict": "not_applicable"
+    },
+    {
+      "name": "es8-5seat-third-row-rear-not-applicable",
+      "manifest": "work/es8-5seat-test/manifest-5seat.json",
+      "images": "work/es8-5seat-test/images",
+      "label": "third-row-rear",
+      "expect_verdict": "not_applicable"
+    },
+    {
+      "name": "es8-6seat-armrest-not-applicable",
+      "manifest": "work/es8-test/manifest-es8-top.json",
+      "images": "work/es8-test/images",
+      "spec_ids": [
+        79793
+      ],
+      "label": "second-row-center-armrest",
+      "expect_verdict": "not_applicable"
+    },
+    {
+      "name": "es8-6seat-third-row-front-lowscore-rejected",
+      "manifest": "work/es8-test/manifest-es8-top.json",
+      "images": "work/es8-test/images",
+      "spec_ids": [
+        79793
+      ],
+      "label": "third-row-front",
+      "min_score": 0.99,
+      "review_min": 0.95,
+      "expect_verdict": "no_match",
+      "top_k": 5
+    }
+  ]
+}

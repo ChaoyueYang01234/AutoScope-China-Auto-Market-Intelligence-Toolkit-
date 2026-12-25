@@ -1,0 +1,118 @@
+{
+  "_comment": "可扩展标签目录：在 examples/references/<label>/ 放入参考图并在此登记即可新增查询标签，无需改代码或重训模型。min_score=自动通过阈值；review_min=低于则判无匹配，介于两者之间判需人工复核。requires.seat_count_in 基于车款名中的座数做适用性过滤。",
+  "labels": {
+    "main-driver": {
+      "description": "主驾驶座椅全览或前排3/4视角",
+      "dimensions": {
+        "row": "first",
+        "position": "driver",
+        "view": "full|three-quarter",
+        "state": "upright"
+      },
+      "min_score": 0.9,
+      "review_min": 0.85
+    },
+    "front-passenger": {
+      "description": "副驾驶座椅全览或前排3/4视角",
+      "dimensions": {
+        "row": "first",
+        "position": "passenger",
+        "view": "full|three-quarter",
+        "state": "upright"
+      },
+      "min_score": 0.9,
+      "review_min": 0.85
+    },
+    "second-row": {
+      "description": "第二排座椅整体视角（含全景）",
+      "dimensions": {
+        "row": "second",
+        "position": "bench",
+        "view": "full",
+        "state": "upright"
+      },
+      "min_score": 0.88,
+      "review_min": 0.83
+    },
+    "third-row-front": {
+      "description": "第三排座椅正面全览（从车内向前/向后车内的正面视角，非尾门）",
+      "dimensions": {
+        "row": "third",
+        "position": "bench",
+        "view": "front-full",
+        "state": "upright"
+      },
+      "min_score": 0.88,
+      "review_min": 0.82,
+      "requires": {
+        "seat_count_in": [
+          "6",
+          "7"
+        ]
+      }
+    },
+    "third-row-rear": {
+      "description": "第三排座椅尾门/后备箱向前视角",
+      "dimensions": {
+        "row": "third",
+        "position": "bench",
+        "view": "rear-cargo",
+        "state": "upright"
+      },
+      "min_score": 0.87,
+      "review_min": 0.8,
+      "requires": {
+        "seat_count_in": [
+          "6",
+          "7"
+        ]
+      }
+    },
+    "second-row-center-armrest": {
+      "description": "五座车型第二排中央扶手（放下/展开，含杯架）",
+      "dimensions": {
+        "row": "second",
+        "position": "center-armrest",
+        "view": "close-up",
+        "state": "folded|unfolded"
+      },
+      "aliases": [
+        "后排中央扶手",
+        "二排中央扶手"
+      ],
+      "min_score": 0.9,
+      "review_min": 0.84,
+      "requires": {
+        "seat_count_in": [
+          "5"
+        ]
+      }
+    },
+    "second-row-bench": {
+      "description": "五座车型第二排座椅整体/后排长条坐垫全景",
+      "dimensions": {
+        "row": "second",
+        "position": "bench",
+        "view": "full",
+        "state": "upright"
+      },
+      "min_score": 0.8,
+      "review_min": 0.75,
+      "requires": {
+        "seat_count_in": [
+          "5"
+        ]
+      }
+    },
+    "front-console": {
+      "description": "前排中央扶手/副仪表台（负样本，用于排除前排console误匹配）",
+      "dimensions": {
+        "row": "first",
+        "position": "center-console",
+        "view": "close-up"
+      },
+      "min_score": 0.85,
+      "review_min": 0.78
+    }
+  }
+}
